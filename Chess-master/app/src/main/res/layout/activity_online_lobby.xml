@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/activity_online_lobby"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#01181A">
+
+    <!-- 1. Master Atmospheric Background Artwork (Clean Background) -->
+    <ImageView
+        android:id="@+id/iv_online_bg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/online_lobby_bg_clean"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- 2. Top-Left Back Button Touch Target -->
+    <ImageView
+        android:id="@+id/btn_lobby_back"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="28dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 3. Top-Right Profile Touch Target -->
+    <ImageView
+        android:id="@+id/btn_lobby_profile"
+        android:layout_width="54dp"
+        android:layout_height="54dp"
+        android:layout_marginEnd="76dp"
+        android:layout_marginTop="28dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Profile"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 4. Top-Right Settings Touch Target -->
+    <ImageView
+        android:id="@+id/btn_lobby_settings"
+        android:layout_width="54dp"
+        android:layout_height="64dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginTop="24dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Settings"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Button Horizontal Alignment Guidelines (inside the panel) -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_btn_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.178" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_btn_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.807" />
+
+    <!-- 5. CREATE GAME Touch Target (over the painted Create button) -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_create_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.364" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_create_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.404" />
+
+    <ImageView
+        android:id="@+id/btn_create_game"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Create Game"
+        app:layout_constraintTop_toTopOf="@id/guide_create_top"
+        app:layout_constraintBottom_toBottomOf="@id/guide_create_bottom"
+        app:layout_constraintStart_toStartOf="@id/guide_btn_left"
+        app:layout_constraintEnd_toEndOf="@id/guide_btn_right" />
+
+    <!-- 6. ROOM CODE Input Field & Paste Icon -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_input_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.560" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_input_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.630" />
+
+    <LinearLayout
+        android:id="@+id/layout_input_container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="@id/guide_input_top"
+        app:layout_constraintBottom_toBottomOf="@id/guide_input_bottom"
+        app:layout_constraintStart_toStartOf="@id/guide_btn_left"
+        app:layout_constraintEnd_toEndOf="@id/guide_btn_right">
+
+        <EditText
+            android:id="@+id/et_room_code"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@null"
+            android:hint="Room Code daalo (e.g. XK)"
+            android:textColorHint="#666666"
+            android:textColor="#FFD700"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.05"
+            android:paddingStart="20dp"
+            android:paddingEnd="4dp"
+            android:inputType="textCapCharacters"
+            android:maxLength="6"
+            android:singleLine="true" />
+
+        <ImageView
+            android:id="@+id/btn_paste_code"
+            android:layout_width="56dp"
+            android:layout_height="match_parent"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="Paste from clipboard" />
+    </LinearLayout>
+
+    <!-- 7. JOIN GAME Touch Target -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_join_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.641" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_join_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.699" />
+
+    <ImageView
+        android:id="@+id/btn_join_game"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Join Game"
+        app:layout_constraintTop_toTopOf="@id/guide_join_top"
+        app:layout_constraintBottom_toBottomOf="@id/guide_join_bottom"
+        app:layout_constraintStart_toStartOf="@id/guide_btn_left"
+        app:layout_constraintEnd_toEndOf="@id/guide_btn_right" />
+
+    <!-- 8. QUICK MATCH Touch Target -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_quick_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.718" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_quick_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.763" />
+
+    <ImageView
+        android:id="@+id/btn_quick_match"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Quick Match"
+        app:layout_constraintTop_toTopOf="@id/guide_quick_top"
+        app:layout_constraintBottom_toBottomOf="@id/guide_quick_bottom"
+        app:layout_constraintStart_toStartOf="@id/guide_btn_left"
+        app:layout_constraintEnd_toEndOf="@id/guide_btn_right" />
+
+    <!-- 10. WAITING / ROOM CREATED OVERLAY CARD -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_card_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.314" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_card_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.730" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_card_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.112" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide_card_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.877" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/waiting_layout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_waiting_card"
+        android:padding="20dp"
+        android:visibility="gone"
+        android:elevation="10dp"
+        app:layout_constraintTop_toTopOf="@id/guide_card_top"
+        app:layout_constraintBottom_toBottomOf="@id/guide_card_bottom"
+        app:layout_constraintStart_toStartOf="@id/guide_card_left"
+        app:layout_constraintEnd_toEndOf="@id/guide_card_right">
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/tv_waiting_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ROOM CODE"
+            android:textColor="#FFD700"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.1"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_waiting_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Dost ko connect karne ke liye yeh code share karo"
+            android:textColor="#CCCCCC"
+            android:textSize="12sp"
+            android:layout_marginTop="4dp"
+            app:layout_constraintTop_toBottomOf="@id/tv_waiting_title"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Big Glowing Room Code Display Box -->
+        <TextView
+            android:id="@+id/tv_room_code_display"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_room_code_box"
+            android:gravity="center"
+            android:text="XK9P2M"
+            android:textColor="#FFD700"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.25"
+            app:layout_constraintTop_toBottomOf="@id/tv_waiting_subtitle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Action Buttons Container: Copy & Share -->
+        <LinearLayout
+            android:id="@+id/layout_code_actions"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:orientation="horizontal"
+            android:layout_marginTop="14dp"
+            app:layout_constraintTop_toBottomOf="@id/tv_room_code_display"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_copy_code"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="📋 Copy Code"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:background="@drawable/btn_wood_green"
+                android:layout_marginEnd="6dp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_share_code"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="🔗 Share"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:background="@drawable/btn_wood_blue"
+                android:layout_marginStart="6dp" />
+        </LinearLayout>
+
+        <!-- Waiting Status Text -->
+        <TextView
+            android:id="@+id/tv_waiting_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⏳ Opponent ka wait kar rahe hain..."
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="italic"
+            android:layout_marginTop="16dp"
+            app:layout_constraintTop_toBottomOf="@id/layout_code_actions"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Cancel Button -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_cancel"
+            android:layout_width="140dp"
+            android:layout_height="40dp"
+            android:text="Cancel"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:background="@drawable/btn_wood_red"
+            android:layout_marginTop="16dp"
+            app:layout_constraintTop_toBottomOf="@id/tv_waiting_status"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

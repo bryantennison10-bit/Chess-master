@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#7B3F00</color>
+    <color name="colorPrimaryDark">#5D2E00</color>
+    <color name="colorAccent">#D4A017</color>
+
+    <!-- Board squares -->
+    <color name="colorBoardLight">#F0D9B5</color>
+    <color name="colorBoardDark">#B58863</color>
+
+    <!-- Highlights -->
+    <color name="colorDanger">#CC9B1BE1</color>
+    <color name="colorPositionAvailable">#8800CC44</color>
+    <color name="colorSelected">#CC1565C0</color>
+    <color name="colorKingInDanger">#CCE53935</color>
+
+    <!-- App background -->
+    <color name="backgroundBoard">#1A3A2A</color>
+
+    <!-- UI colors -->
+    <color name="woodDark">#5D2E00</color>
+    <color name="woodMid">#8B4513</color>
+    <color name="woodLight">#A0522D</color>
+    <color name="goldAccent">#D4A017</color>
+    <color name="choose">#898989</color>
+
+    <!-- Coordinate labels -->
+    <color name="coordText">#D4A017</color>
+</resources>
